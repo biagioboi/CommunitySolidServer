@@ -10,6 +10,7 @@
     "css:config/app/init/initializers/seeding.json",
     "css:config/app/init/initializers/version.json",
     "css:config/app/init/initializers/workers.json",
+    "css:config/app/init/initializers/agent.json",
     "css:config/app/init/migration/base.json"
   ],
   "@graph": [
@@ -55,7 +56,8 @@
         "@type": "SequenceHandler",
         "handlers": [
           { "@id": "urn:solid-server:default:WorkerParallelInitializer" },
-          { "@id": "urn:solid-server:default:ServerInitializer" }
+          { "@id": "urn:solid-server:default:ServerInitializer" },
+          { "@id": "urn:solid-server:default:AgentInitializer" }
         ]
       }
     },

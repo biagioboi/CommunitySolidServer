@@ -1,0 +1,34 @@
+{
+  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld",
+  "@graph": [
+    {
+      "comment": "Creates the server that starts listening for requests.",
+      "@id": "urn:solid-server:default:AgentInitializer",
+      "@type": "AgentInitializer",
+      "args_jwsGraphService": {
+        "@type": "JwsGraphService",
+        "args_rootFilePath": { "@id": "urn:solid-server:default:variable:rootFilePath" }
+      },
+      "args_operationHandler": {
+        "@type": "VcAuthorizingHttpHandler",
+        "args_credentialsExtractor": { "@type": "VcExtractor" },
+        "args_vpChecker": {
+          "@type": "VpChecker"
+        },
+        "args_modesExtractor": { "@id": "urn:solid-server:default:ModesExtractor" },
+        "args_permissionReader": { "@id": "urn:solid-server:default:PermissionReader" },
+        "args_authorizer": { "@id": "urn:solid-server:default:Authorizer" },
+        "args_operationHandler": {
+          "@type": "WacAllowHttpHandler",
+          "args_credentialsExtractor": { "@id": "urn:solid-server:default:CredentialsExtractor" },
+          "args_modesExtractor": { "@id": "urn:solid-server:default:ModesExtractor" },
+          "args_permissionReader": { "@id": "urn:solid-server:default:PermissionReader" },
+          "args_operationHandler": { "@id": "urn:solid-server:default:OperationHandler" }
+        }
+      },
+      "args_requestParser": { "@id": "urn:solid-server:default:RequestParser" },
+      "args_ttpApiBase": "http://demo-ttp:8082",
+      "args_ttpDid": "did:web:raw.githubusercontent.com:biagioboi:DKGNonRepudiation:main:demo-ttp:config"
+    }
+  ]
+}

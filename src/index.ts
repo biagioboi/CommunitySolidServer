@@ -7,6 +7,8 @@ export * from './authentication/PublicCredentialsExtractor';
 export * from './authentication/UnionCredentialsExtractor';
 export * from './authentication/UnsecureConstantCredentialsExtractor';
 export * from './authentication/UnsecureWebIdExtractor';
+export * from './authentication/VcExtractor';
+export * from './authentication/VpChecker';
 
 // Authorization/Permissions
 export * from './authorization/permissions/CreateModesExtractor';
@@ -28,6 +30,7 @@ export * from './authorization/PathBasedReader';
 export * from './authorization/PermissionBasedAuthorizer';
 export * from './authorization/PermissionReader';
 export * from './authorization/PolicyEngineReader';
+export * from './authorization/NonRepudiationPolicyEngine';
 export * from './authorization/ReadDeleteAuthorizer';
 export * from './authorization/ReadDeleteReader';
 export * from './authorization/UnionPermissionReader';
@@ -109,6 +112,7 @@ export * from './http/output/metadata/RangeMetadataWriter';
 export * from './http/output/metadata/StorageDescriptionAdvertiser';
 export * from './http/output/metadata/WacAllowMetadataWriter';
 export * from './http/output/metadata/WwwAuthMetadataWriter';
+export * from './http/output/metadata/NonRepudiationMetadataWriter';
 
 // HTTP/Output/Response
 export * from './http/output/response/CreatedResponseDescription';
@@ -296,6 +300,7 @@ export * from './init/ContainerInitializer';
 export * from './init/Initializable';
 export * from './init/InitializableHandler';
 export * from './init/Initializer';
+export * from './init/AgentInitializer';
 export * from './init/LoggerInitializer';
 export * from './init/ModuleVersionVerifier';
 export * from './init/SeededAccountInitializer';
@@ -343,6 +348,9 @@ export * from './server/OperationHttpHandler';
 export * from './server/ParsingHttpHandler';
 export * from './server/ServerConfigurator';
 export * from './server/WacAllowHttpHandler';
+export * from './server/JwsGraphHttpHandler';
+export * from './server/VcAuthorizingHttpHandler';
+export * from './server/VcDidCommHttpHandler';
 export * from './server/WebSocketHandler';
 export * from './server/WebSocketServerConfigurator';
 
@@ -613,3 +621,9 @@ export * from './util/StringUtil';
 export * from './util/TermUtil';
 export * from './util/TimerUtil';
 export * from './util/Vocabularies';
+
+// Audit (VERA evidence)
+export * from './audit/JwsGraphService';
+
+// VERA crypto
+export * from './util/VeraCrypto';

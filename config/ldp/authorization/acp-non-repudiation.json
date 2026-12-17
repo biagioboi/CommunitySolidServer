@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld"
+  ],
+  "import": [
+    "css:config/ldp/authorization/acp.json"
+  ],
+  "@graph": [
+    {
+      "comment": "Adds acl:NRRead and acl:NRWrite to the permissions of the ACP policy engine.",
+      "@id": "urn:solid-server:default:NonRepudiationPolicyEngine",
+      "@type": "NonRepudiationPolicyEngine",
+      "source": {
+        "@id": "urn:solidlab:policy-engine:PolicyEngine"
+      },
+      "aclEngine": {
+        "@id": "urn:solidlab:policy-engine:AcpPolicyEngine"
+      },
+      "acpRepository": {
+        "@id": "urn:solidlab:policy-engine:AcpManager"
+      }
+    },
+    {
+      "comment": "The permission reader uses the engine above instead of the standard one.",
+      "@type": "Override",
+      "overrideInstance": {
+        "@id": "urn:solid-server:default:PolicyEngineReader"
+      },
+      "overrideParameters": {
+        "@type": "PolicyEngineReader",
+        "engine": {
+          "@id": "urn:solid-server:default:NonRepudiationPolicyEngine"
+        }
+      }
+    }
+  ]
+}

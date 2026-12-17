@@ -1,10 +1,16 @@
 import type { PermissionMap } from '@solidlab/policy-engine';
+import { PERMISSIONS } from '@solidlab/policy-engine';
 import { getLoggerFor } from 'global-logger-factory';
 import type { Credentials } from '../authentication/Credentials';
 import { ForbiddenHttpError } from '../util/errors/ForbiddenHttpError';
 import { UnauthorizedHttpError } from '../util/errors/UnauthorizedHttpError';
+import { NR_PERMISSIONS } from '../util/Vocabularies';
 import type { AuthorizerInput } from './Authorizer';
 import { Authorizer } from './Authorizer';
+
+// Requested permissions that acl:NRRead (resp. acl:NRWrite) can grant.
+const NON_REPUDIABLE_READ_PERMISSIONS = new Set<string>([ PERMISSIONS.Read ]);
+const NON_REPUDIABLE_WRITE_PERMISSIONS = new Set<string>([ PERMISSIONS.Modify, PERMISSIONS.Append, PERMISSIONS.Create ]);
 
 /**
  * Authorizer that bases its decision on the output it gets from its PermissionReader.
@@ -42,7 +48,13 @@ export class PermissionBasedAuthorizer extends Authorizer {
    * @param mode - Which mode is requested.
    */
   protected requireModePermission(credentials: Credentials, permissionMap: PermissionMap, mode: string): void {
-    if (!permissionMap[mode]) {
+    // acl:NRRead (resp. acl:NRWrite) satisfies the read (resp. write) permissions at this stage: whether the
+    // request is then served plainly or through the non-repudiable exchange is decided by
+    // VcAuthorizingHttpHandler, which never serves plaintext / applies a write directly for them.
+    const granted = permissionMap[mode] ||
+      (NON_REPUDIABLE_READ_PERMISSIONS.has(mode) && permissionMap[NR_PERMISSIONS.NonRepudiableRead]) ||
+      (NON_REPUDIABLE_WRITE_PERMISSIONS.has(mode) && permissionMap[NR_PERMISSIONS.NonRepudiableWrite]);
+    if (!granted) {
       if (this.isAuthenticated(credentials)) {
         this.logger.warn(`Agent ${JSON.stringify(credentials)} has no ${mode} permissions`);
         throw new ForbiddenHttpError();

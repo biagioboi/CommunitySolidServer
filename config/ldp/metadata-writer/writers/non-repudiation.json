@@ -1,0 +1,10 @@
+{
+  "@context": "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld",
+  "@graph": [
+    {
+      "comment": "Adds the encryptedresource/keyfordecrypt/signedresource headers of the non-repudiable read and write exchanges.",
+      "@id": "urn:solid-server:default:MetadataWriter_NonRepudiation",
+      "@type": "NonRepudiationMetadataWriter"
+    }
+  ]
+}

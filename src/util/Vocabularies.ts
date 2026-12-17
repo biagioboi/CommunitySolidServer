@@ -159,6 +159,31 @@ export const SOLID_HTTP = createVocabulary(
   'start',
   'slug',
   'unit',
+  // Custom WWW-Authenticate value of a 401 (the VC/DIDComm proof request), overriding the default one.
+  'wwwAuthenticate',
+  // Headers of the non-repudiable read and write exchanges.
+  'encryptedResource',
+  'keyForDecrypt',
+  'signedResource',
+);
+
+/**
+ * Non-repudiable access modes, an extension of the ACL vocabulary (ACP §5.2, WAC §7.2):
+ * acl:NRRead and acl:NRWrite grant a read (resp. write) only through the non-repudiable exchange.
+ */
+export const ACL_NR = createVocabulary(
+  'http://www.w3.org/ns/auth/acl#',
+  'NRRead',
+  'NRWrite',
+);
+
+/**
+ * The permissions the non-repudiable modes translate to, next to the policy engine's own PERMISSIONS.
+ */
+export const NR_PERMISSIONS = createVocabulary(
+  'urn:vera:permissions:',
+  'NonRepudiableRead',
+  'NonRepudiableWrite',
 );
 
 export const SOLID_META = createVocabulary(
