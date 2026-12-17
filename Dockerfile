@@ -1,7 +1,7 @@
 # Build stage
 # Node 22 on Debian (glibc): the Askar wallet used by the VERA agent ships native binaries for glibc,
 # which do not load on Alpine (musl).
-FROM node:22-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 
 # Native dependencies need node-gyp during installation
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -28,7 +28,7 @@ RUN npm install --unsafe-perm --no-audit --no-fund && npm run build
 
 
 # Runtime stage
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 
 # Add contact informations for questions about the container
 LABEL maintainer="Solid Community Server Docker Image Maintainer <thomas.dupont@ugent.be>"
